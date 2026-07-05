@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>North Café Festival · Del bienestar al rave. Del café a la cultura.</title>
+<meta name="description" content="El primer gran festival de café, bienestar y cultura joven del Norte argentino. San Miguel de Tucumán.">
+<meta name="theme-color" content="#EFE6D6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="North Café Festival">
+<meta property="og:description" content="Del bienestar al rave. Del café a la cultura. De Tucumán al país. Feria de café, bienestar y cultura joven en San Miguel de Tucumán.">
+<meta property="og:image" content="https://northagencyw-crypto.github.io/north-cafe-festival/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23C4502B'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23EFE6D6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,50;1,9..144,300..900,50&family=Instrument+Sans:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#EFE6D6;
+  --paper:#E9DFCB;
+  --ink:#2E1B10;
+  --ink-soft:#5C4433;
+  --terracotta:#C4502B;
+  --amber:#C08428;
+  --dusk:#4A1E33;
+  --night:#221016;
+  --night-ink:#EFE3D2;
+  --grad:linear-gradient(90deg,#C08428 0%,#C4502B 45%,#8E2E3C 75%,#4A1E33 100%);
+  --max:1240px;
+  --pad:clamp(20px,5vw,72px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:'Instrument Sans',system-ui,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.6;
+}
+::selection{background:var(--terracotta);color:var(--cream)}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* ---------- type ---------- */
+.display{
+  font-family:'Fraunces',serif;
+  font-weight:800;
+  font-variation-settings:'opsz' 144,'SOFT' 50;
+  line-height:.96;
+  letter-spacing:-.015em;
+}
+.eyebrow{
+  font-family:'Fragment Mono',monospace;
+  font-size:11px;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--terracotta);
+}
+.eyebrow.quiet{color:var(--ink-soft);opacity:.75}
+.num{
+  font-family:'Fraunces',serif;
+  font-weight:300;
+  font-style:italic;
+  font-size:clamp(56px,7vw,104px);
+  line-height:1;
+  color:transparent;
+  -webkit-text-stroke:1.4px var(--amber);
+}
+.lead{font-size:clamp(17px,1.6vw,21px);color:var(--ink-soft);max-width:56ch}
+
+/* ---------- chrome ---------- */
+#dayline{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);z-index:60}
+header.top{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px var(--pad);
+  pointer-events:none;
+  color:#F6ECDC;
+  transition:color .5s;
+}
+html.chrome-light header.top{color:var(--ink)}
+.wordmark{font-family:'Fraunces',serif;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.wordmark .dot{color:var(--terracotta)}
+#dayclock{
+  font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:.18em;
+  display:flex;align-items:center;gap:10px;
+}
+#dayclock .sun{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px 2px rgba(196,132,40,.55);transition:background .4s,box-shadow .4s}
+
+/* ---------- hero movies (scroll scrub) ---------- */
+.hm{position:relative;height:210vh}
+.hm.short{height:170vh}
+.hm-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:flex-end}
+.hm-media{position:absolute;inset:0}
+.hm-media img{width:100%;height:100%;object-fit:cover;will-change:transform;transform:scale(1.18)}
+.hm-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(34,18,10,.18) 0%,rgba(34,18,10,0) 35%,rgba(34,18,10,.62) 100%)}
+.hm-tint{position:absolute;inset:0;background:var(--night);opacity:0;will-change:opacity;pointer-events:none}
+.hm-copy{
+  position:relative;z-index:3;width:100%;max-width:var(--max);margin:0 auto;
+  padding:0 var(--pad) clamp(48px,8vh,96px);
+  color:#F6ECDC;
+}
+.hm-copy .eyebrow{color:#F0B27A}
+.hm-title{font-size:clamp(44px,8.5vw,124px);will-change:transform,opacity}
+.hm-sub{margin-top:18px;font-size:clamp(15px,1.4vw,19px);max-width:52ch;color:rgba(246,236,220,.85);will-change:transform,opacity}
+.hm-time{
+  font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:.3em;
+  color:#F0B27A;margin-bottom:14px;display:block;
+}
+/* fallback gradients if a PNG is not there yet */
+.hm-media.f-hero{background:linear-gradient(160deg,#C08428,#C4502B 55%,#4A1E33)}
+.hm-media.f-wellness{background:linear-gradient(160deg,#E9DFCB,#C08428 70%,#B0632F)}
+.hm-media.f-feria{background:linear-gradient(160deg,#B0632F,#C4502B 60%,#7A3A22)}
+.hm-media.f-cultura{background:linear-gradient(160deg,#8E4A2C,#8E2E3C 65%,#5A2436)}
+.hm-media.f-sedes{background:linear-gradient(160deg,#9C8B4E,#C08428 55%,#8E4A2C)}
+.hm-media.f-rave{background:linear-gradient(160deg,#C4502B,#8E2E3C 45%,#2A1220)}
+
+/* ---------- opening hero ---------- */
+#hero .hm-copy{padding-bottom:clamp(40px,6vh,72px)}
+.hero-kicker{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:22px}
+.hero-kicker span{font-family:'Fragment Mono',monospace;font-size:10.5px;letter-spacing:.28em;color:#F0B27A;text-transform:uppercase}
+.hero-meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;
+  border-top:1px solid rgba(246,236,220,.28);margin-top:38px;padding-top:22px;
+}
+.hero-meta .k{font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:.28em;color:rgba(246,236,220,.55);text-transform:uppercase;margin-bottom:6px;font-weight:400}
+.hero-meta p{font-size:14px;color:rgba(246,236,220,.92)}
+.scroll-cue{
+  position:absolute;right:var(--pad);bottom:clamp(48px,8vh,96px);z-index:4;
+  font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:.3em;color:rgba(246,236,220,.7);
+  writing-mode:vertical-rl;display:flex;align-items:center;gap:12px;text-transform:uppercase;
+}
+.scroll-cue::after{content:'';width:1px;height:56px;background:linear-gradient(180deg,#F0B27A,transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(.2);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(.15);transform-origin:bottom}}
+
+/* ---------- content sections ---------- */
+section.block{position:relative;padding:clamp(88px,13vh,150px) var(--pad)}
+.inner{max-width:var(--max);margin:0 auto}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,56px);align-items:start;margin-bottom:clamp(36px,5vh,64px)}
+.sec-head h2{font-size:clamp(34px,4.6vw,64px);max-width:18ch}
+.sec-head .eyebrow{display:block;margin-bottom:14px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+/* concepto table */
+.pillars{border-top:1px solid rgba(46,27,16,.18)}
+.pillars .row{
+  display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;
+  padding:20px 0;border-bottom:1px solid rgba(46,27,16,.18);
+}
+.pillars .row b{font-family:'Fraunces',serif;font-weight:600;font-size:18px}
+.pillars .row p{color:var(--ink-soft);font-size:15px}
+.mantra{font-family:'Fraunces',serif;font-size:clamp(24px,2.8vw,38px);font-weight:600;line-height:1.25;margin-top:40px}
+.mantra em{color:var(--terracotta);font-style:italic}
+
+/* objetivos */
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,72px)}
+.obj-list{list-style:none}
+.obj-list li{
+  padding:14px 0 14px 34px;position:relative;border-bottom:1px solid rgba(46,27,16,.14);
+  font-size:15.5px;color:var(--ink-soft);
+}
+.obj-list li::before{content:'';position:absolute;left:0;top:24px;width:18px;height:2px;background:var(--terracotta)}
+.value-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.vcard{background:rgba(255,251,240,.55);border:1px solid rgba(46,27,16,.08);border-radius:14px;padding:22px}
+.vcard h3{font-family:'Fragment Mono',monospace;font-size:10.5px;letter-spacing:.26em;color:var(--terracotta);text-transform:uppercase;margin-bottom:10px;font-weight:400}
+.vcard p{font-size:14px;color:var(--ink-soft)}
+
+/* sedes */
+.sedes-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.sede-card{
+  border-radius:16px;padding:30px 26px;min-height:340px;display:flex;flex-direction:column;
+  background:rgba(255,251,240,.6);border:1px solid rgba(46,27,16,.1);position:relative;overflow:hidden;
+}
+.sede-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad)}
+.sede-card .opt{font-family:'Fragment Mono',monospace;font-size:10.5px;letter-spacing:.28em;color:var(--terracotta);margin-bottom:14px;text-transform:uppercase}
+.sede-card h3{font-family:'Fraunces',serif;font-size:clamp(24px,2.2vw,32px);font-weight:700;line-height:1.08;margin-bottom:18px}
+.sede-card .k6{font-family:'Fragment Mono',monospace;font-size:9.5px;letter-spacing:.26em;color:var(--ink-soft);opacity:.7;text-transform:uppercase;margin:14px 0 4px;font-weight:400}
+.sede-card p{font-size:14px;color:var(--ink-soft)}
+.crit{background:transparent;border-style:dashed}
+.crit::before{display:none}
+.crit ul{list-style:none;margin-top:6px}
+.crit li{font-size:13.5px;color:var(--ink-soft);padding:7px 0 7px 24px;position:relative}
+.crit li::before{content:'';position:absolute;left:0;top:15px;width:12px;height:2px;background:var(--amber)}
+
+/* experiencia timeline */
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(46,27,16,.2)}
+.jstep{padding:26px 22px 30px 0;border-right:1px solid rgba(46,27,16,.12);position:relative}
+.jstep:last-child{border-right:0}
+.jstep .t{font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--terracotta);display:block;margin-bottom:10px}
+.jstep h3{font-family:'Fraunces',serif;font-size:21px;font-weight:700;margin-bottom:10px}
+.jstep p{font-size:13.5px;color:var(--ink-soft)}
+.jstep::before{content:'';position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--dot,var(--amber))}
+.music-note{
+  margin-top:44px;border-left:3px solid var(--amber);background:rgba(255,251,240,.5);
+  border-radius:0 14px 14px 0;padding:26px 30px;
+}
+.music-note h3{font-family:'Fragment Mono',monospace;font-size:10.5px;letter-spacing:.26em;color:var(--terracotta);margin-bottom:10px;font-weight:400;text-transform:uppercase}
+.music-note p{font-size:14.5px;color:var(--ink-soft);max-width:90ch}
+
+/* ecosistema */
+.eco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:52px}
+.eco-card{background:rgba(255,251,240,.6);border:1px solid rgba(46,27,16,.1);border-radius:16px;padding:26px}
+.tag{display:inline-block;font-family:'Fragment Mono',monospace;font-size:9.5px;letter-spacing:.24em;padding:6px 12px;border-radius:100px;color:#FFF6E8;margin-bottom:16px;text-transform:uppercase}
+.tag.a{background:var(--amber)}.tag.b{background:var(--terracotta)}.tag.c{background:var(--dusk)}
+.eco-card p{font-size:14px;color:var(--ink-soft);margin-bottom:10px}
+.eco-card p b{color:var(--ink)}
+.acts{columns:2;column-gap:48px;list-style:none}
+.acts li{font-size:14.5px;color:var(--ink-soft);padding:9px 0 9px 30px;position:relative;break-inside:avoid;border-bottom:1px solid rgba(46,27,16,.12)}
+.acts li::before{content:'';position:absolute;left:0;top:18px;width:16px;height:2px;background:var(--terracotta)}
+
+/* comunicacion */
+.comms{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:52px}
+.comm{border-top:2px solid var(--terracotta);padding-top:18px}
+.comm .when{font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:.28em;color:var(--terracotta);text-transform:uppercase}
+.comm h3{font-family:'Fraunces',serif;font-size:24px;font-weight:700;margin:8px 0 10px}
+.comm p{font-size:14px;color:var(--ink-soft)}
+.convo{display:grid;grid-template-columns:1fr 1fr;gap:10px 48px;list-style:none}
+.convo li{font-size:14.5px;color:var(--ink-soft);padding:10px 0;border-bottom:1px solid rgba(46,27,16,.12)}
+.convo li b{color:var(--ink)}
+
+/* fases */
+.fases{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.fase{background:rgba(255,251,240,.6);border:1px solid rgba(46,27,16,.1);border-radius:14px;padding:24px 20px}
+.fase .n{font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:40px;color:var(--amber);line-height:1}
+.fase h3{font-family:'Fraunces',serif;font-size:17px;font-weight:700;margin:12px 0 8px;line-height:1.2}
+.fase p{font-size:12.5px;color:var(--ink-soft)}
+.scale-note{margin-top:36px;border-left:3px solid var(--terracotta);padding:22px 28px;background:rgba(255,251,240,.5);border-radius:0 14px 14px 0}
+.scale-note p{font-size:14.5px;color:var(--ink-soft);max-width:95ch}
+.scale-note h3{font-family:'Fragment Mono',monospace;font-size:10.5px;letter-spacing:.26em;color:var(--terracotta);margin-bottom:10px;font-weight:400;text-transform:uppercase}
+
+/* operativa */
+.ops{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px)}
+.needs .row{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid rgba(46,27,16,.16)}
+.needs .row b{font-family:'Fraunces',serif;font-weight:600;font-size:16.5px}
+.needs .row p{font-size:14px;color:var(--ink-soft)}
+.commit ul{list-style:none;margin-top:6px}
+.commit li{font-size:14.5px;color:var(--ink-soft);padding:11px 0 11px 30px;position:relative;border-bottom:1px solid rgba(46,27,16,.12)}
+.commit li::before{content:'';position:absolute;left:0;top:20px;width:16px;height:2px;background:var(--terracotta)}
+.commit h3,.needs h3{font-family:'Fragment Mono',monospace;font-size:10.5px;letter-spacing:.26em;color:var(--ink-soft);opacity:.75;margin-bottom:12px;font-weight:400;text-transform:uppercase}
+
+/* ---------- dark closing ---------- */
+.dark-zone{background:var(--night);color:var(--night-ink)}
+.dark-zone .eyebrow{color:#E8A05C}
+.dark-zone .lead{color:rgba(239,227,210,.72)}
+#cierre h2.display{font-size:clamp(40px,6.5vw,92px);line-height:1.02}
+#cierre h2 .hl{color:#E8A05C;font-style:italic;font-weight:600}
+.ask{margin-top:56px;border:1px solid rgba(239,227,210,.22);border-radius:18px;padding:clamp(26px,4vw,44px);background:rgba(255,255,255,.03)}
+.ask h3{font-family:'Fragment Mono',monospace;font-size:10.5px;letter-spacing:.28em;color:#E8A05C;margin-bottom:18px;font-weight:400;text-transform:uppercase}
+.ask ol{list-style:none;counter-reset:ask}
+.ask li{
+  counter-increment:ask;font-size:15px;color:rgba(239,227,210,.85);
+  padding:13px 0 13px 52px;position:relative;border-bottom:1px solid rgba(239,227,210,.12);
+}
+.ask li:last-child{border-bottom:0}
+.ask li::before{
+  content:counter(ask,decimal-leading-zero);
+  position:absolute;left:0;top:12px;
+  font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:22px;color:#E8A05C;
+}
+footer{padding:40px var(--pad) 48px;background:var(--night);color:rgba(239,227,210,.5)}
+footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid rgba(239,227,210,.14);padding-top:28px}
+footer p{font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;max-width:70ch;line-height:1.9}
+
+/* day gradient legend under hero */
+.daybar{padding:26px var(--pad);border-bottom:1px solid rgba(46,27,16,.14)}
+.daybar .inner{display:block}
+.daybar .bar{height:5px;border-radius:100px;background:var(--grad)}
+.daybar .stops{display:flex;justify-content:space-between;margin-top:12px;flex-wrap:wrap;gap:8px}
+.daybar .stops span{font-family:'Fragment Mono',monospace;font-size:9.5px;letter-spacing:.22em;color:var(--ink-soft);text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.daybar .stops i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+/* ---------- responsive ---------- */
+@media(max-width:960px){
+  .two-col,.ops{grid-template-columns:1fr}
+  .journey{grid-template-columns:1fr 1fr}
+  .jstep{border-right:0;border-bottom:1px solid rgba(46,27,16,.12);padding-right:0}
+  .eco-grid,.comms,.sedes-grid{grid-template-columns:1fr}
+  .sede-card{min-height:0}
+  .fases{grid-template-columns:repeat(2,1fr)}
+  .acts{columns:1}
+  .convo{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:1fr}
+  .num{font-size:48px}
+  .daybar .stops span em{display:none}
+}
+@media(max-width:600px){
+  .journey,.fases{grid-template-columns:1fr}
+  .hm{height:180vh}
+  .hm.short{height:150vh}
+  .value-grid{grid-template-columns:1fr}
+  .scroll-cue{display:none}
+  .pillars .row,.needs .row{grid-template-columns:1fr;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  header.top{color:var(--ink)}
+  header.top .wordmark,header.top #dayclock{background:rgba(239,230,214,.85);padding:4px 10px;border-radius:8px}
+  #dayline{display:none}
+  .hm{height:100vh}
+  .hm.short{height:100vh}
+  .hm-media img{transform:none!important}
+  .hm-title,.hm-sub{transform:none!important;opacity:1!important}
+  .reveal{opacity:1;transform:none;transition:none}
+  .scroll-cue::after{animation:none}
+}
+:focus-visible{outline:2px solid var(--terracotta);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<div id="dayline" aria-hidden="true"></div>
+<header class="top">
+  <div class="wordmark">NorthCafé Festival<span class="dot">.</span></div>
+  <div id="dayclock" aria-hidden="true"><span class="sun"></span><span id="clock-t">09:00</span></div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div class="hm" id="hero" data-scrub>
+  <div class="hm-stage">
+    <div class="hm-media f-hero"><img src="assets/hero.jpg" alt="Festival de café al atardecer en un parque" fetchpriority="high" decoding="async" onerror="this.remove()"></div>
+    <div class="hm-veil"></div>
+    <div class="hm-tint"></div>
+    <div class="hm-copy">
+      <div class="hero-kicker">
+        <span>Feria de café</span><span>Bienestar</span><span>Cultura joven</span><span>Productos tucumanos</span>
+      </div>
+      <h1 class="display hm-title">North Café<br>Festival<span style="color:#E8A05C">.</span></h1>
+      <p class="hm-sub">Una experiencia diurna que empieza con bienestar, conecta con el café argentino y los productos tucumanos, y culmina en un sunset coffee rave cuidado, turístico y único en el país.</p>
+      <div class="hero-meta">
+        <div><div class="k">Sedes propuestas</div><p>El Rosedal, Parque 9 de Julio / Parque Guillermina</p></div>
+        <div><div class="k">Ciudad</div><p>San Miguel de Tucumán, Argentina</p></div>
+        <div><div class="k">Presentado a</div><p>Gobierno de Tucumán · Municipalidad de SMT · Ente de Turismo · Marca Tucumán · FET</p></div>
+      </div>
+    </div>
+    <div class="scroll-cue">El día empieza acá</div>
+  </div>
+</div>
+
+<div class="daybar">
+  <div class="inner">
+    <div class="bar"></div>
+    <div class="stops">
+      <span><i style="background:#C08428"></i>Wellness <em>· 09:00</em></span>
+      <span><i style="background:#C4502B"></i>Feria y productos <em>· 11:00</em></span>
+      <span><i style="background:#8E2E3C"></i>Cultura <em>· 13:00</em></span>
+      <span><i style="background:#4A1E33"></i>Sunset rave <em>· 17:30</em></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 01 CONCEPTO ============ -->
+<section class="block" id="concepto">
+  <div class="inner">
+    <div class="sec-head">
+      <span class="num reveal">01</span>
+      <div>
+        <span class="eyebrow reveal">Concepto institucional</span>
+        <h2 class="display reveal d1">Una plataforma público-privada de promoción territorial</h2>
+      </div>
+    </div>
+    <div class="two-col">
+      <div>
+        <p class="lead reveal">North Café Festival es una feria cultural, gastronómica, productiva y turística creada bajo la curaduría de North para desarrollarse en San Miguel de Tucumán. Propone activar espacios verdes emblemáticos de la ciudad con una experiencia de día que combina café argentino, productos tucumanos, bienestar, música, emprendedores, diseño, medios, turismo y comunidad.</p>
+        <p class="lead reveal d1" style="margin-top:18px">No es una feria aislada ni una fiesta tradicional: es una plataforma con valor para el Estado, el municipio, las instituciones productivas, las marcas locales y la ciudadanía.</p>
+        <p class="mantra reveal d2">Del bienestar al rave. <em>Del café a la cultura.</em><br>De Tucumán al país.</p>
+      </div>
+      <div class="pillars reveal d2">
+        <div class="row"><b>Café argentino</b><p>Degustaciones, cafeterías, tostadores, baristas, métodos, cold brew y contenidos educativos.</p></div>
+        <div class="row"><b>Marca Tucumán</b><p>Productos con identidad provincial, emprendedores, alimentos, diseño, turismo y oferta local.</p></div>
+        <div class="row"><b>Federación Económica</b><p>Comercios, cámaras y empresas adheridas, con activaciones y networking.</p></div>
+        <div class="row"><b>Wellness</b><p>Yoga, running club, respiración, stretching, sound healing y vida al aire libre.</p></div>
+        <div class="row"><b>Coffee rave</b><p>Cierre musical diurno con DJs, energía progresiva, estética cuidada y foco cultural.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 OBJETIVOS ============ -->
+<section class="block" id="objetivos" style="padding-top:0">
+  <div class="inner">
+    <div class="sec-head">
+      <span class="num reveal">02</span>
+      <div>
+        <span class="eyebrow reveal">Objetivos institucionales y productivos</span>
+        <h2 class="display reveal d1">El primer gran festival de café, bienestar y cultura joven del Norte</h2>
+      </div>
+    </div>
+    <div class="two-col">
+      <ul class="obj-list reveal">
+        <li>Promover el café argentino y la cultura del café de especialidad.</li>
+        <li>Dar máxima exposición a los productos tucumanos y a Marca Tucumán.</li>
+        <li>Integrar empresas, comercios, cámaras y emprendedores de la FET.</li>
+        <li>Activar espacios verdes con una propuesta saludable, familiar y turística.</li>
+        <li>Generar contenido audiovisual de alta calidad para promoción institucional.</li>
+        <li>Instalar un formato diurno: feria + wellness + gastronomía + sunset rave.</li>
+        <li>Atraer público joven, familias, visitantes, prensa, creadores y sector privado.</li>
+      </ul>
+      <div class="value-grid">
+        <div class="vcard reveal d1"><h3>Cultural</h3><p>Nueva agenda de ciudad, con identidad joven y contemporánea.</p></div>
+        <div class="vcard reveal d2"><h3>Económico</h3><p>Ventas directas, stands, activaciones, visibilidad y networking comercial.</p></div>
+        <div class="vcard reveal d3"><h3>Turístico</h3><p>Contenido para promocionar Tucumán como destino gastronómico y experiencial.</p></div>
+        <div class="vcard reveal d4"><h3>Institucional</h3><p>Uso positivo del espacio público y articulación entre Estado, empresas y comunidad.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HERO MOVIE: SEDES ============ -->
+<div class="hm short" data-scrub>
+  <div class="hm-stage">
+    <div class="hm-media f-sedes"><img src="assets/sedes.jpg" alt="El Rosedal del Parque 9 de Julio a la hora dorada" loading="lazy" decoding="async" onerror="this.remove()"></div>
+    <div class="hm-veil"></div>
+    <div class="hm-tint"></div>
+    <div class="hm-copy">
+      <span class="eyebrow">03 · Sedes propuestas</span>
+      <h2 class="display hm-title">Parques de San Miguel de Tucumán</h2>
+      <p class="hm-sub">Dos sedes posibles para un evento diurno, abierto, visualmente atractivo y alineado con una estrategia de ciudad.</p>
+    </div>
+  </div>
+</div>
+
+<section class="block" id="sedes" style="padding-top:clamp(56px,8vh,90px)">
+  <div class="inner">
+    <div class="sedes-grid">
+      <div class="sede-card reveal">
+        <span class="opt">Opción A</span>
+        <h3>El Rosedal<br>Parque 9 de Julio</h3>
+        <p class="k6">Perfil recomendado</p>
+        <p>Edición elegante, cuidada, fotográfica e institucional.</p>
+        <p class="k6">Ventaja estratégica</p>
+        <p>Ícono urbano de alto valor visual, ideal para prensa, familia y generación de contenido.</p>
+      </div>
+      <div class="sede-card reveal d1">
+        <span class="opt">Opción B</span>
+        <h3>Parque<br>Guillermina</h3>
+        <p class="k6">Perfil recomendado</p>
+        <p>Edición más amplia, natural, de recorrido y comunidad.</p>
+        <p class="k6">Ventaja estratégica</p>
+        <p>Mayor expansión para wellness, feria, picnic, escenario y circulación de público.</p>
+      </div>
+      <div class="sede-card crit reveal d2">
+        <span class="opt" style="color:var(--ink-soft)">Criterio técnico de montaje</span>
+        <ul>
+          <li>Montaje liviano y respetuoso del entorno, con stands modulares y estética uniforme.</li>
+          <li>Sectorización clara: wellness, café, productos, gastronomía, instituciones y escenario.</li>
+          <li>Sonido controlado, horario diurno y cierre temprano.</li>
+          <li>Limpieza, seguridad preventiva, circulación y puntos de hidratación.</li>
+          <li>Registro audiovisual profesional para documentar y comunicar el impacto.</li>
+        </ul>
+        <p style="margin-top:auto;padding-top:14px;font-size:12px;opacity:.75">La sede final se define junto al Municipio según disponibilidad, accesibilidad, energía, sanitarios, seguridad, preservación del espacio y calendario urbano.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HERO MOVIE: EXPERIENCIA (WELLNESS) ============ -->
+<div class="hm short" data-scrub>
+  <div class="hm-stage">
+    <div class="hm-media f-wellness"><img src="assets/wellness.jpg" alt="Yoga al amanecer en el parque" loading="lazy" decoding="async" onerror="this.remove()"></div>
+    <div class="hm-veil"></div>
+    <div class="hm-tint"></div>
+    <div class="hm-copy">
+      <span class="hm-time">09:00</span>
+      <span class="eyebrow">04 · Del wellness al sunset coffee rave</span>
+      <h2 class="display hm-title">El recorrido de la jornada</h2>
+      <p class="hm-sub">La experiencia sube de intensidad de forma progresiva: apta para público general durante el día y con un cierre joven, moderno y memorable hacia el atardecer.</p>
+    </div>
+  </div>
+</div>
+
+<section class="block" id="experiencia" style="padding-top:clamp(56px,8vh,90px)">
+  <div class="inner">
+    <div class="journey">
+      <div class="jstep reveal" style="--dot:#C08428"><span class="t">09:00 a 11:00</span><h3>Wellness Morning</h3><p>Yoga, running club, respiración, stretching, sound healing, café frío, jugos y comunidad.</p></div>
+      <div class="jstep reveal d1" style="--dot:#C4502B"><span class="t">11:00 a 17:00</span><h3>Feria Café &amp; Tucumán</h3><p>Cafeterías, tostadores, baristas, Marca Tucumán, FET, emprendedores, gastronomía y degustaciones.</p></div>
+      <div class="jstep reveal d2" style="--dot:#8E2E3C"><span class="t">13:00 a 17:30</span><h3>Formación &amp; Cultura</h3><p>Charlas breves, entrevistas, contenido de producto, turismo, packaging, café argentino y emprendedurismo.</p></div>
+      <div class="jstep reveal d3" style="--dot:#4A1E33"><span class="t">17:30 a 20:30</span><h3>Sunset Coffee Rave</h3><p>DJs locales y regionales, house, organic y downtempo, cierre audiovisual y celebración diurna.</p></div>
+    </div>
+    <div class="music-note reveal d2">
+      <h3>Curaduría North · Criterio musical</h3>
+      <p>La música no compite con la feria: acompaña el crecimiento de la jornada. Selección elegante, diurna y compatible con el espacio público (downtempo, organic, melodic y afro/latin house suave) con un cierre sunset de energía controlada. El diferencial es que la intensidad final nace de un día saludable y productivo, no de una fiesta nocturna: un formato único, exportable y defendible institucionalmente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HERO MOVIE: ECOSISTEMA (FERIA) ============ -->
+<div class="hm short" data-scrub>
+  <div class="hm-stage">
+    <div class="hm-media f-feria"><img src="assets/feria.jpg" alt="Barista sirviendo café de especialidad en la feria" loading="lazy" decoding="async" onerror="this.remove()"></div>
+    <div class="hm-veil"></div>
+    <div class="hm-tint"></div>
+    <div class="hm-copy">
+      <span class="hm-time">11:00</span>
+      <span class="eyebrow">05 · Máxima exposición comercial</span>
+      <h2 class="display hm-title">Café argentino, Marca Tucumán y FET</h2>
+      <p class="hm-sub">Una vidriera real para productos, comercios y empresas locales: un punto de contacto entre público, marcas, compradores, prensa e instituciones.</p>
+    </div>
+  </div>
+</div>
+
+<section class="block" id="ecosistema" style="padding-top:clamp(56px,8vh,90px)">
+  <div class="inner">
+    <div class="eco-grid">
+      <div class="eco-card reveal">
+        <span class="tag a">Café argentino</span>
+        <p><b>Participantes.</b> Cafeterías, tostadores, baristas, proveedores, productores, máquinas e insumos.</p>
+        <p><b>Objetivo.</b> Promover el consumo, la cultura cafetera, la capacitación y las ventas.</p>
+      </div>
+      <div class="eco-card reveal d1">
+        <span class="tag b">Marca Tucumán</span>
+        <p><b>Participantes.</b> Productos con sello, alimentos regionales, diseño, turismo, experiencias y emprendimientos.</p>
+        <p><b>Objetivo.</b> Dar visibilidad, prueba de producto, contenido y posicionamiento.</p>
+      </div>
+      <div class="eco-card reveal d2">
+        <span class="tag c">FET · Cámaras</span>
+        <p><b>Participantes.</b> Comercios, empresas, cámaras sectoriales, jóvenes empresarios, gastronomía y turismo.</p>
+        <p><b>Objetivo.</b> Integrar al sector privado con networking, activaciones y oportunidades.</p>
+      </div>
+    </div>
+    <span class="eyebrow quiet reveal" style="display:block;margin-bottom:18px">Activaciones sugeridas</span>
+    <ul class="acts reveal d1">
+      <li>Espacio Marca Tucumán con stands destacados y comunicación institucional.</li>
+      <li>Rondas breves de presentación para productos y emprendedores.</li>
+      <li>Experiencias de degustación y maridaje con productos regionales.</li>
+      <li>Mini charlas de packaging, marca, exportación, turismo y cafeterías rentables.</li>
+      <li>Beneficios de participación para empresas adheridas y comercios invitados.</li>
+      <li>Aftermovie con foco en productos, marcas, emprendedores e impacto territorial.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ HERO MOVIE: COMUNICACION (CULTURA) ============ -->
+<div class="hm short" data-scrub>
+  <div class="hm-stage">
+    <div class="hm-media f-cultura"><img src="assets/cultura.jpg" alt="Charla al aire libre bajo los árboles del parque" loading="lazy" decoding="async" onerror="this.remove()"></div>
+    <div class="hm-veil"></div>
+    <div class="hm-tint"></div>
+    <div class="hm-copy">
+      <span class="hm-time">13:00</span>
+      <span class="eyebrow">06 · Estrategia de exposición</span>
+      <h2 class="display hm-title">Medios, influencers y amplificación</h2>
+      <p class="hm-sub">Una acción de ciudad con campaña previa, cobertura en vivo y material posterior para Gobierno, Municipio, Marca Tucumán, FET, sponsors, marcas y medios.</p>
+    </div>
+  </div>
+</div>
+
+<section class="block" id="comunicacion" style="padding-top:clamp(56px,8vh,90px)">
+  <div class="inner">
+    <div class="comms">
+      <div class="comm reveal"><span class="when">Antes</span><h3>Lanzamiento</h3><p>Anuncio de sede, convocatoria a cafeterías y marcas, presentación de actividades, notas, reels, piezas gráficas e influencers embajadores.</p></div>
+      <div class="comm reveal d1"><span class="when">Durante</span><h3>Cobertura en vivo</h3><p>Entrevistas a productores y emprendedores, registro de stands, historias, reels, prensa y contenido del wellness y del sunset coffee rave.</p></div>
+      <div class="comm reveal d2"><span class="when">Después</span><h3>Cierre &amp; medición</h3><p>Aftermovie oficial, informe de impacto, clipping de prensa, métricas de redes, fotos institucionales y material para próximas ediciones.</p></div>
+    </div>
+    <span class="eyebrow quiet reveal" style="display:block;margin-bottom:16px">Convocatoria sugerida</span>
+    <ul class="convo reveal d1">
+      <li><b>Medios.</b> La Gaceta, El Tucumano, Los Primeros TV, Canal 10, Primera Fuente, radios locales y portales de agenda urbana.</li>
+      <li><b>Cuentas zonales.</b> Agenda, gastronomía, turismo, lifestyle, universidad, running, wellness, música y cultura joven.</li>
+      <li><b>Influencers.</b> Perfiles tucumanos de café, comida, salidas, turismo, bienestar, moda, vida universitaria y emprendedurismo.</li>
+      <li><b>Embajadores.</b> Creadores seleccionados para comunicar el proceso desde el anuncio hasta el cierre.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 07 FASES ============ -->
+<section class="block" id="fases" style="padding-top:0">
+  <div class="inner">
+    <div class="sec-head">
+      <span class="num reveal">07</span>
+      <div>
+        <span class="eyebrow reveal">De piloto local a Semana del Café</span>
+        <h2 class="display reveal d1">Fases del proyecto</h2>
+      </div>
+    </div>
+    <div class="fases">
+      <div class="fase reveal"><span class="n">1</span><h3>Acuerdo institucional</h3><p>Validar sede, fecha y marco de cooperación. Carpeta, reuniones, permisos y convocatoria inicial.</p></div>
+      <div class="fase reveal d1"><span class="n">2</span><h3>Edición piloto</h3><p>Una primera edición controlada y de alto impacto: 1 día, 30 a 60 stands, wellness, feria, charlas y coffee rave sunset.</p></div>
+      <div class="fase reveal d2"><span class="n">3</span><h3>Consolidación local</h3><p>Convertirlo en fecha recurrente: 2 días, más marcas, circuito de cafeterías y competencia de baristas.</p></div>
+      <div class="fase reveal d3"><span class="n">4</span><h3>Proyección nacional</h3><p>Posicionar el festival en el Norte: invitados de otras provincias, prensa nacional y marcas nacionales.</p></div>
+      <div class="fase reveal d4"><span class="n">5</span><h3>Semana del Café</h3><p>Expandir a toda la ciudad: activaciones en cafeterías, hoteles, restaurantes y universidades, con cierre festival.</p></div>
+    </div>
+    <div class="scale-note reveal d2">
+      <h3>Escalabilidad · Visión a mediano plazo</h3>
+      <p>La primera edición debe ser simple, prolija y medible. El crecimiento se da por fases, priorizando reputación, seguridad, calidad estética, participación comercial y respaldo institucional. La meta no es un evento grande desde el primer día, sino instalar un formato propio que Tucumán pueda sostener, mejorar y exportar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 OPERATIVA ============ -->
+<section class="block" id="operativa" style="padding-top:0">
+  <div class="inner">
+    <div class="sec-head">
+      <span class="num reveal">08</span>
+      <div>
+        <span class="eyebrow reveal">Solicitud al Gobierno / Municipio</span>
+        <h2 class="display reveal d1">Acompañamiento institucional</h2>
+        <p class="lead reveal d2" style="margin-top:16px">North propone una mesa de coordinación con las áreas correspondientes para que el evento sea seguro, limpio, medido y positivo para el espacio público.</p>
+      </div>
+    </div>
+    <div class="ops">
+      <div class="needs reveal">
+        <h3>Necesidades de acompañamiento</h3>
+        <div class="row"><b>Espacio público</b><p>Autorización de uso de sede, delimitación de sectores, horarios y criterios de preservación.</p></div>
+        <div class="row"><b>Logística</b><p>Energía o autorización de generadores, sanitarios, limpieza, hidratación y residuos.</p></div>
+        <div class="row"><b>Seguridad</b><p>Seguridad preventiva, apoyo de tránsito si fuera necesario y cobertura sanitaria.</p></div>
+        <div class="row"><b>Institucional</b><p>Difusión oficial e invitación a Marca Tucumán, FET, Turismo, Cultura y Producción.</p></div>
+        <div class="row"><b>Comunicación</b><p>Acompañamiento en prensa, piezas institucionales y cobertura posterior.</p></div>
+      </div>
+      <div class="commit reveal d1">
+        <h3>Compromiso de North</h3>
+        <ul>
+          <li>Curaduría general del concepto, la experiencia, la estética y la programación.</li>
+          <li>Convocatoria de cafeterías, marcas, emprendedores, artistas, influencers y medios.</li>
+          <li>Producción ejecutiva y coordinación de proveedores privados.</li>
+          <li>Diseño de comunicación, piezas gráficas y narrativa de campaña.</li>
+          <li>Registro audiovisual y entrega de informe posterior de impacto.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HERO MOVIE: RAVE (transición a la noche) ============ -->
+<div class="hm" data-scrub data-godark>
+  <div class="hm-stage">
+    <div class="hm-media f-rave"><img src="assets/rave.jpg" alt="Sunset coffee rave en el parque al atardecer" loading="lazy" decoding="async" onerror="this.remove()"></div>
+    <div class="hm-veil"></div>
+    <div class="hm-tint"></div>
+    <div class="hm-copy">
+      <span class="hm-time">17:30</span>
+      <span class="eyebrow">El cierre de la jornada</span>
+      <h2 class="display hm-title">Sunset Coffee Rave</h2>
+      <p class="hm-sub">La intensidad final nace de un día saludable y productivo. DJs locales y regionales, energía progresiva, estética cuidada y celebración diurna en el corazón verde de la ciudad.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 09 CIERRE ============ -->
+<section class="block dark-zone" id="cierre">
+  <div class="inner">
+    <span class="eyebrow reveal">09 · Una propuesta única en el país</span>
+    <h2 class="display reveal d1" style="margin:18px 0 26px">Que Tucumán lidere <span class="hl">una tendencia nacional</span> desde su identidad.</h2>
+    <p class="lead reveal d2">North Café Festival propone una nueva manera de vivir el café, los espacios verdes y la cultura joven: empieza con bienestar, sigue con feria productiva (café argentino, productos tucumanos y emprendedores) y termina con una celebración musical diurna de alta calidad. Café, producto local, turismo, salud, comunidad, música y espacio público.</p>
+    <div class="ask reveal d2">
+      <h3>Para avanzar · Solicitud concreta</h3>
+      <ol>
+        <li>Definir interlocutores institucionales para la mesa de trabajo.</li>
+        <li>Evaluar la sede entre El Rosedal, Parque 9 de Julio, y Parque Guillermina.</li>
+        <li>Validar una fecha tentativa para la edición piloto.</li>
+        <li>Autorizar el relevamiento técnico del espacio elegido.</li>
+        <li>Articular la convocatoria con Marca Tucumán, FET, Turismo, Cultura, Producción y Municipio.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="inner">
+    <p>North Café Festival · Curaduría general North · Propuesta institucional · Edición piloto · Del bienestar al rave. Del café a la cultura.</p>
+    <p>Fuentes de respaldo consultadas: Marca Tucumán / IDEP · Guía de trámites del Gobierno de Tucumán (Sello Marca Tucumán) · Federación Económica de Tucumán · Ente Autárquico Tucumán Turismo · Municipalidad de San Miguel de Tucumán · Medios locales y referencias internacionales sobre coffee raves y eventos wellness.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  if (reduced) { document.getElementById('dayline').style.display='none'; return; }
+
+  /* the day: scroll drives the clock, the sky and each hero movie */
+  const scrubs = Array.prototype.map.call(document.querySelectorAll('[data-scrub]'), function(el){
+    return {
+      el: el,
+      img: el.querySelector('.hm-media img'),
+      title: el.querySelector('.hm-title'),
+      sub: el.querySelector('.hm-sub'),
+      tint: el.querySelector('.hm-tint'),
+      dark: el.hasAttribute('data-godark')
+    };
+  });
+  const dayline = document.getElementById('dayline');
+  const clockT = document.getElementById('clock-t');
+  const sun = document.querySelector('#dayclock .sun');
+  const clamp = function(v){ return Math.max(0, Math.min(1, v)); };
+
+  /* sky stops: cream morning to plum night, matched to the brand gradient */
+  const stops = [
+    [0.00, [239,230,214]],
+    [0.45, [238,222,196]],
+    [0.72, [232,204,178]],
+    [0.88, [74,30,51]],
+    [1.00, [34,16,22]]
+  ];
+  function sky(p){
+    for (let i=1;i<stops.length;i++){
+      if (p <= stops[i][0]){
+        const t=(p-stops[i-1][0])/(stops[i][0]-stops[i-1][0]);
+        const a=stops[i-1][1], b=stops[i][1];
+        return 'rgb('+Math.round(a[0]+(b[0]-a[0])*t)+','+Math.round(a[1]+(b[1]-a[1])*t)+','+Math.round(a[2]+(b[2]-a[2])*t)+')';
+      }
+    }
+    return 'rgb(34,16,22)';
+  }
+  const sunColors = [[0.0,'#C08428'],[0.55,'#C4502B'],[0.8,'#8E2E3C'],[0.95,'#E8A05C']];
+
+  const cierre = document.getElementById('cierre');
+
+  let ticking = false;
+  function frame(){
+    ticking = false;
+    const doc = document.documentElement;
+    const total = doc.scrollHeight - innerHeight;
+    const p = clamp(total > 0 ? scrollY/total : 0);
+
+    /* read phase: all layout reads happen before any style write */
+    const rects = scrubs.map(function(s){ return s.el.getBoundingClientRect(); });
+    const overHero = rects.some(function(r){ return r.top < 60 && r.bottom > 60; });
+    const overDark = cierre.getBoundingClientRect().top < 60;
+
+    /* write phase: progress bar + clock 09:00 -> 20:30 */
+    dayline.style.transform = 'scaleX('+p+')';
+    const mins = 9*60 + Math.round(p * (11.5*60));
+    const h = Math.floor(mins/60), m = mins%60;
+    clockT.textContent = (h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+    for (let i=sunColors.length-1;i>=0;i--){
+      if (p>=sunColors[i][0]){ sun.style.background=sunColors[i][1]; sun.style.boxShadow='0 0 12px 2px '+sunColors[i][1]+'88'; break; }
+    }
+
+    /* sky */
+    document.body.style.backgroundColor = sky(p);
+
+    /* header theme: light chrome over hero images and the dark closing, dark ink over cream content */
+    doc.classList.toggle('chrome-light', !overHero && !overDark);
+
+    /* hero movies */
+    scrubs.forEach(function(s, i){
+      const r = rects[i];
+      if (r.bottom < -100 || r.top > innerHeight + 100) return;
+      const span = r.height - innerHeight;
+      const prog = clamp(span > 0 ? -r.top/span : 0);
+      if (s.img && s.img.isConnected){
+        const scale = 1.18 - .18*prog;
+        s.img.style.transform = 'scale('+scale.toFixed(4)+') translateY('+(prog*4).toFixed(2)+'%)';
+      }
+      if (s.title && s.el.id !== 'hero'){
+        const enter = clamp(prog/.45);
+        s.title.style.opacity = enter;
+        s.title.style.transform = 'translateY('+((1-enter)*60).toFixed(1)+'px)';
+      }
+      if (s.sub && s.el.id !== 'hero'){
+        const enter2 = clamp((prog-.12)/.45);
+        s.sub.style.opacity = enter2;
+        s.sub.style.transform = 'translateY('+((1-enter2)*40).toFixed(1)+'px)';
+      }
+      if (s.tint && s.dark){
+        s.tint.style.opacity = clamp((prog-.72)/.28)*.92;
+      }
+    });
+  }
+  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', onScroll, {passive:true});
+  frame();
+})();
+</script>
+</body>
+</html>
