@@ -274,6 +274,7 @@ footer p{font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:.2e
 .daybar .stops i{width:8px;height:8px;border-radius:50%;display:inline-block}
 
 /* ---------- responsive ---------- */
+.swipe-hint{display:none;font-family:'Fragment Mono',monospace;font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-soft);opacity:.6;margin-top:12px}
 @media(max-width:960px){
   .two-col,.ops{grid-template-columns:1fr}
   .journey{grid-template-columns:1fr 1fr}
@@ -287,13 +288,77 @@ footer p{font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:.2e
   .num{font-size:48px}
   .daybar .stops span em{display:none}
 }
-@media(max-width:600px){
-  .journey,.fases{grid-template-columns:1fr}
-  .hm{height:180vh}
+/* mobile: compact type, one idea per screen, swipeable rails instead of endless stacks */
+@media(max-width:700px){
+  :root{--pad:20px}
+  section.block{padding:56px var(--pad)}
+  .lead{font-size:15.5px}
+  .num{font-size:40px;-webkit-text-stroke-width:1px}
+  .sec-head{gap:10px;margin-bottom:28px}
+  .sec-head h2{font-size:clamp(27px,8vw,36px)}
+  .mantra{font-size:21px;margin-top:26px}
+  .wordmark{font-size:16px}
+  #dayclock{font-size:11px}
+  header.top{padding:14px var(--pad)}
+
+  .hm{height:170vh}
   .hm.short{height:150vh}
-  .value-grid{grid-template-columns:1fr}
+  .hm-title{font-size:clamp(36px,11vw,52px)}
+  .hm-sub{font-size:14px;margin-top:12px}
+  .hm-copy{padding-bottom:44px}
+  .hm-time{font-size:10.5px;margin-bottom:10px}
   .scroll-cue{display:none}
-  .pillars .row,.needs .row{grid-template-columns:1fr;gap:4px}
+  .hero-kicker{gap:6px 14px;margin-bottom:16px}
+  .hero-kicker span{font-size:9px;letter-spacing:.22em}
+  .hero-meta{grid-template-columns:1fr;gap:12px;margin-top:20px;padding-top:14px}
+  .hero-meta p{font-size:12.5px}
+  .hero-meta .k{font-size:9px;margin-bottom:2px}
+  #hero .hm-copy{padding-bottom:30px}
+
+  .pillars .row{grid-template-columns:1fr;gap:4px;padding:14px 0}
+  .pillars .row b{font-size:16px}
+  .obj-list li{font-size:14px;padding:11px 0 11px 28px}
+  .value-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .vcard{padding:14px;border-radius:12px}
+  .vcard h3{font-size:9.5px;margin-bottom:7px}
+  .vcard p{font-size:12.5px}
+  .needs .row{grid-template-columns:1fr;gap:4px}
+
+  /* swipe rails */
+  .sedes-grid,.eco-grid,.comms,.fases,.journey{
+    display:flex;overflow-x:auto;gap:12px;
+    margin:0 calc(-1 * var(--pad));padding:4px var(--pad) 10px;
+    scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .sedes-grid::-webkit-scrollbar,.eco-grid::-webkit-scrollbar,.comms::-webkit-scrollbar,.fases::-webkit-scrollbar,.journey::-webkit-scrollbar{display:none}
+  .sede-card,.eco-card,.comm,.fase,.jstep{flex:0 0 84%;scroll-snap-align:start;min-height:0}
+  .fase{flex-basis:72%}
+  .journey{border-top:0}
+  .jstep{
+    background:rgba(255,251,240,.6);border:1px solid rgba(46,27,16,.1);border-radius:14px;
+    padding:20px 18px;border-bottom:1px solid rgba(46,27,16,.1);
+  }
+  .jstep::before{position:static;display:block;margin-bottom:12px}
+  .comm{
+    background:rgba(255,251,240,.6);border:1px solid rgba(46,27,16,.1);border-radius:14px;
+    border-top:3px solid var(--terracotta);padding:18px;
+  }
+  .comm h3{font-size:21px}
+  .sede-card{padding:22px 20px}
+  .eco-card{padding:20px}
+  .swipe-hint{display:block}
+
+  .music-note,.scale-note{padding:18px 20px}
+  .music-note p,.scale-note p{font-size:13.5px}
+  .acts li,.convo li{font-size:13.5px}
+  .eco-grid,.comms{margin-bottom:32px}
+  .ask{padding:22px;margin-top:36px;border-radius:14px}
+  .ask li{font-size:13.5px;padding:11px 0 11px 42px}
+  #cierre h2.display{font-size:clamp(32px,9.5vw,44px)}
+  .daybar{padding:20px var(--pad)}
+  .daybar .stops{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  footer p{font-size:9px;letter-spacing:.14em}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -321,7 +386,7 @@ footer p{font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:.2e
 <!-- ============ HERO ============ -->
 <div class="hm" id="hero" data-scrub>
   <div class="hm-stage">
-    <div class="hm-media f-hero"><img src="assets/hero.jpg" alt="Festival de café al atardecer en un parque" fetchpriority="high" decoding="async" onerror="this.remove()"></div>
+    <div class="hm-media f-hero"><picture><source media="(orientation: portrait)" srcset="assets/hero-p.jpg"><img src="assets/hero.jpg" alt="Festival de café al atardecer en un parque" fetchpriority="high" decoding="async" onerror="this.parentElement.remove()"></picture></div>
     <div class="hm-veil"></div>
     <div class="hm-tint"></div>
     <div class="hm-copy">
@@ -412,7 +477,7 @@ footer p{font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:.2e
 <!-- ============ HERO MOVIE: SEDES ============ -->
 <div class="hm short" data-scrub>
   <div class="hm-stage">
-    <div class="hm-media f-sedes"><img src="assets/sedes.jpg" alt="El Rosedal del Parque 9 de Julio a la hora dorada" loading="lazy" decoding="async" onerror="this.remove()"></div>
+    <div class="hm-media f-sedes"><picture><source media="(orientation: portrait)" srcset="assets/sedes-p.jpg"><img src="assets/sedes.jpg" alt="El Rosedal del Parque 9 de Julio a la hora dorada" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></picture></div>
     <div class="hm-veil"></div>
     <div class="hm-tint"></div>
     <div class="hm-copy">
@@ -454,13 +519,14 @@ footer p{font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:.2e
         <p style="margin-top:auto;padding-top:14px;font-size:12px;opacity:.75">La sede final se define junto al Municipio según disponibilidad, accesibilidad, energía, sanitarios, seguridad, preservación del espacio y calendario urbano.</p>
       </div>
     </div>
+    <p class="swipe-hint">Deslizá para recorrer</p>
   </div>
 </section>
 
 <!-- ============ HERO MOVIE: EXPERIENCIA (WELLNESS) ============ -->
 <div class="hm short" data-scrub>
   <div class="hm-stage">
-    <div class="hm-media f-wellness"><img src="assets/wellness.jpg" alt="Yoga al amanecer en el parque" loading="lazy" decoding="async" onerror="this.remove()"></div>
+    <div class="hm-media f-wellness"><picture><source media="(orientation: portrait)" srcset="assets/wellness-p.jpg"><img src="assets/wellness.jpg" alt="Yoga al amanecer en el parque" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></picture></div>
     <div class="hm-veil"></div>
     <div class="hm-tint"></div>
     <div class="hm-copy">
@@ -480,6 +546,7 @@ footer p{font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:.2e
       <div class="jstep reveal d2" style="--dot:#8E2E3C"><span class="t">13:00 a 17:30</span><h3>Formación &amp; Cultura</h3><p>Charlas breves, entrevistas, contenido de producto, turismo, packaging, café argentino y emprendedurismo.</p></div>
       <div class="jstep reveal d3" style="--dot:#4A1E33"><span class="t">17:30 a 20:30</span><h3>Sunset Coffee Rave</h3><p>DJs locales y regionales, house, organic y downtempo, cierre audiovisual y celebración diurna.</p></div>
     </div>
+    <p class="swipe-hint">Deslizá para recorrer</p>
     <div class="music-note reveal d2">
       <h3>Curaduría North · Criterio musical</h3>
       <p>La música no compite con la feria: acompaña el crecimiento de la jornada. Selección elegante, diurna y compatible con el espacio público (downtempo, organic, melodic y afro/latin house suave) con un cierre sunset de energía controlada. El diferencial es que la intensidad final nace de un día saludable y productivo, no de una fiesta nocturna: un formato único, exportable y defendible institucionalmente.</p>
@@ -490,7 +557,7 @@ footer p{font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:.2e
 <!-- ============ HERO MOVIE: ECOSISTEMA (FERIA) ============ -->
 <div class="hm short" data-scrub>
   <div class="hm-stage">
-    <div class="hm-media f-feria"><img src="assets/feria.jpg" alt="Barista sirviendo café de especialidad en la feria" loading="lazy" decoding="async" onerror="this.remove()"></div>
+    <div class="hm-media f-feria"><picture><source media="(orientation: portrait)" srcset="assets/feria-p.jpg"><img src="assets/feria.jpg" alt="Barista sirviendo café de especialidad en la feria" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></picture></div>
     <div class="hm-veil"></div>
     <div class="hm-tint"></div>
     <div class="hm-copy">
@@ -521,6 +588,7 @@ footer p{font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:.2e
         <p><b>Objetivo.</b> Integrar al sector privado con networking, activaciones y oportunidades.</p>
       </div>
     </div>
+    <p class="swipe-hint">Deslizá para recorrer</p>
     <span class="eyebrow quiet reveal" style="display:block;margin-bottom:18px">Activaciones sugeridas</span>
     <ul class="acts reveal d1">
       <li>Espacio Marca Tucumán con stands destacados y comunicación institucional.</li>
@@ -536,7 +604,7 @@ footer p{font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:.2e
 <!-- ============ HERO MOVIE: COMUNICACION (CULTURA) ============ -->
 <div class="hm short" data-scrub>
   <div class="hm-stage">
-    <div class="hm-media f-cultura"><img src="assets/cultura.jpg" alt="Charla al aire libre bajo los árboles del parque" loading="lazy" decoding="async" onerror="this.remove()"></div>
+    <div class="hm-media f-cultura"><picture><source media="(orientation: portrait)" srcset="assets/cultura-p.jpg"><img src="assets/cultura.jpg" alt="Charla al aire libre bajo los árboles del parque" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></picture></div>
     <div class="hm-veil"></div>
     <div class="hm-tint"></div>
     <div class="hm-copy">
@@ -555,6 +623,7 @@ footer p{font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:.2e
       <div class="comm reveal d1"><span class="when">Durante</span><h3>Cobertura en vivo</h3><p>Entrevistas a productores y emprendedores, registro de stands, historias, reels, prensa y contenido del wellness y del sunset coffee rave.</p></div>
       <div class="comm reveal d2"><span class="when">Después</span><h3>Cierre &amp; medición</h3><p>Aftermovie oficial, informe de impacto, clipping de prensa, métricas de redes, fotos institucionales y material para próximas ediciones.</p></div>
     </div>
+    <p class="swipe-hint">Deslizá para recorrer</p>
     <span class="eyebrow quiet reveal" style="display:block;margin-bottom:16px">Convocatoria sugerida</span>
     <ul class="convo reveal d1">
       <li><b>Medios.</b> La Gaceta, El Tucumano, Los Primeros TV, Canal 10, Primera Fuente, radios locales y portales de agenda urbana.</li>
@@ -582,6 +651,7 @@ footer p{font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:.2e
       <div class="fase reveal d3"><span class="n">4</span><h3>Proyección nacional</h3><p>Posicionar el festival en el Norte: invitados de otras provincias, prensa nacional y marcas nacionales.</p></div>
       <div class="fase reveal d4"><span class="n">5</span><h3>Semana del Café</h3><p>Expandir a toda la ciudad: activaciones en cafeterías, hoteles, restaurantes y universidades, con cierre festival.</p></div>
     </div>
+    <p class="swipe-hint">Deslizá para recorrer</p>
     <div class="scale-note reveal d2">
       <h3>Escalabilidad · Visión a mediano plazo</h3>
       <p>La primera edición debe ser simple, prolija y medible. El crecimiento se da por fases, priorizando reputación, seguridad, calidad estética, participación comercial y respaldo institucional. La meta no es un evento grande desde el primer día, sino instalar un formato propio que Tucumán pueda sostener, mejorar y exportar.</p>
@@ -626,7 +696,7 @@ footer p{font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:.2e
 <!-- ============ HERO MOVIE: RAVE (transición a la noche) ============ -->
 <div class="hm" data-scrub data-godark>
   <div class="hm-stage">
-    <div class="hm-media f-rave"><img src="assets/rave.jpg" alt="Sunset coffee rave en el parque al atardecer" loading="lazy" decoding="async" onerror="this.remove()"></div>
+    <div class="hm-media f-rave"><picture><source media="(orientation: portrait)" srcset="assets/rave-p.jpg"><img src="assets/rave.jpg" alt="Sunset coffee rave en el parque al atardecer" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></picture></div>
     <div class="hm-veil"></div>
     <div class="hm-tint"></div>
     <div class="hm-copy">
